@@ -1,0 +1,57 @@
+{{define "base"}}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movie Reviews</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="min-h-screen bg-zinc-50 text-zinc-950">
+    <header class="border-b border-zinc-200 bg-white">
+        <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+            <a href="/" class="text-xl font-semibold tracking-normal text-zinc-950">Movie Reviews</a>
+
+            <div class="relative w-full lg:max-w-2xl">
+                <label for="movie-search-header" class="sr-only">Поиск фильма</label>
+                <input
+                    id="movie-search-header"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Найти фильм"
+                    class="min-h-11 w-full rounded-md border border-zinc-300 bg-white px-3 text-sm outline-none transition focus:border-zinc-950 focus:ring-2 focus:ring-zinc-200"
+                >
+                <div
+                    id="movie-results-header"
+                    class="absolute z-20 mt-2 hidden max-h-72 w-full overflow-auto rounded-md border border-zinc-200 bg-white shadow-lg"
+                ></div>
+            </div>
+
+            <a
+                href="/reviews/new"
+                class="inline-flex min-h-11 items-center justify-center rounded-md border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-950 transition hover:bg-zinc-100"
+            >
+                Новая рецензия
+            </a>
+        </div>
+    </header>
+
+    <script src="/static/movies.js"></script>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        {{template "main" .}}
+    </main>
+
+    <script>
+        window.movieAutocomplete({
+            input: "#movie-search-header",
+            results: "#movie-results-header",
+            onSelect: (movie) => {
+                window.location.href = `/?movie_id=${encodeURIComponent(movie.id)}`;
+            }
+        });
+    </script>
+</body>
+</html>
+{{end}}
